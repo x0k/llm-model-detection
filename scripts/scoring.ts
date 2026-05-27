@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'fs';
 import { join, dirname } from 'path';
+import { computeEmbeddings, cosineSimilarity } from './drivers/embedding.ts';
 
 interface RawOutput {
   provider: string;
@@ -79,12 +80,14 @@ function computeSimilarity(
   baselineResp: string,
   candidateResp: string,
   category: string,
-): { lexical: number; length: number; format: number } {
+  embeddingSim?: number,
+): { lexical: number; length: number; format: number; embedding: number } {
   const lexical = jaccardSimilarity(baselineResp, candidateResp);
   const length = responseLengthSimilarity(baselineResp.length, candidateResp.length);
   const format = formatSimilarity(baselineResp);
+  const embedding = embeddingSim ?? 0;
 
-  return { lexical, length, format };
+  return { lexical, length, format, embedding };
 }
 
 function scoreCategory(
@@ -133,18 +136,45 @@ function scoreProvider(outputs: RawOutput[], modelConfig: ModelConfig): Provider
   };
 }
 
-function compareProviders(baseline: ProviderScore, candidate: ProviderScore, outputs: RawOutput[], modelConfig: ModelConfig): ComparisonResult {
+async function compareProviders(baseline: ProviderScore, candidate: ProviderScore, outputs: RawOutput[], modelConfig: ModelConfig): Promise<ComparisonResult> {
   const similarityScores: Record<string, number> = {};
 
-  for (const [cat, catConfig] of Object.entries(modelConfig.categories)) {
-    const baselineResponses = outputs.filter(
-      o => o.provider === baseline.provider && o.model === baseline.model && o.category === cat
-    );
-    const candidateResponses = outputs.filter(
-      o => o.provider === candidate.provider && o.model === candidate.model && o.category === cat
-    );
+  const baselineOutputs = outputs.filter(
+    o => o.provider === baseline.provider && o.model === baseline.model
+  );
+  const candidateOutputs = outputs.filter(
+    o => o.provider === candidate.provider && o.model === candidate.model
+  );
 
-    const pairs = Math.min(baselineResponses.length, candidateResponses.length);
+  const embedMethod = process.env['EMBEDDING_METHOD'] || 'tfidf';
+  const embedModel = process.env['EMBEDDING_MODEL'] || 'text-embedding-3-small';
+
+  const baselineTexts = baselineOutputs.map(o => o.response).filter(Boolean);
+  const candidateTexts = candidateOutputs.map(o => o.response).filter(Boolean);
+  const allTexts = [...baselineTexts, ...candidateTexts];
+
+  let baselineEmbeds: Map<string, number[]> = new Map();
+  let candidateEmbeds: Map<string, number[]> = new Map();
+  if (allTexts.length > 0) {
+    try {
+      console.log(`  Computing embeddings (${embedMethod}) for ${allTexts.length} texts...`);
+      const embedVectors = await computeEmbeddings(allTexts, embedMethod, embedModel);
+      for (let i = 0; i < baselineTexts.length; i++) {
+        baselineEmbeds.set(baselineTexts[i], embedVectors[i]);
+      }
+      for (let i = 0; i < candidateTexts.length; i++) {
+        candidateEmbeds.set(candidateTexts[i], embedVectors[baselineTexts.length + i]);
+      }
+    } catch (err) {
+      console.warn(`  Embedding failed: ${(err as Error).message}. Falling back to lexical only.`);
+    }
+  }
+
+  for (const [cat, catConfig] of Object.entries(modelConfig.categories)) {
+    const bCat = baselineOutputs.filter(o => o.category === cat).sort((a, b) => a.prompt_file.localeCompare(b.prompt_file));
+    const cCat = candidateOutputs.filter(o => o.category === cat).sort((a, b) => a.prompt_file.localeCompare(b.prompt_file));
+
+    const pairs = Math.min(bCat.length, cCat.length);
     if (pairs === 0) {
       similarityScores[cat] = 0;
       continue;
@@ -152,15 +182,23 @@ function compareProviders(baseline: ProviderScore, candidate: ProviderScore, out
 
     let totalSimilarity = 0;
     for (let i = 0; i < pairs; i++) {
-      const br = baselineResponses[i]?.response || '';
-      const cr = candidateResponses[i]?.response || '';
+      const br = bCat[i]?.response || '';
+      const cr = cCat[i]?.response || '';
+
+      let embeddingSim = 0;
+      const bVec = baselineEmbeds.get(br);
+      const cVec = candidateEmbeds.get(cr);
+      if (bVec && cVec) {
+        embeddingSim = cosineSimilarity(bVec, cVec);
+      }
+
       if (!br && !cr) {
         totalSimilarity += 1;
       } else if (!br || !cr) {
         totalSimilarity += 0;
       } else {
-        const sim = computeSimilarity(br, cr, cat);
-        totalSimilarity += (sim.lexical * 0.5 + sim.length * 0.3 + sim.format * 0.2);
+        const sim = computeSimilarity(br, cr, cat, embeddingSim);
+        totalSimilarity += (sim.lexical * 0.3 + sim.length * 0.15 + sim.format * 0.1 + sim.embedding * 0.45);
       }
     }
 
@@ -210,8 +248,8 @@ function generateReport(
     report += '\n';
   }
 
-  report += 'Behavioral Similarity Analysis:\n';
-  report += '-------------------------------\n\n';
+  report += 'Behavioral Similarity Analysis (lexical 30% + length 15% + format 10% + embedding 45%):\n';
+  report += '----------------------------------------------------------------------\n\n';
 
   const baseline = comparisons.length > 0 ? comparisons[0].baseline : '';
 
@@ -277,7 +315,8 @@ async function main() {
   const baseline = providerScores[0];
   if (baseline) {
     for (let i = 1; i < providerScores.length; i++) {
-      const comp = compareProviders(baseline, providerScores[i], outputs, modelConfig);
+      console.log(`\nComparing ${baseline.provider}/${baseline.model} vs ${providerScores[i].provider}/${providerScores[i].model}...`);
+      const comp = await compareProviders(baseline, providerScores[i], outputs, modelConfig);
       comparisons.push(comp);
     }
   }

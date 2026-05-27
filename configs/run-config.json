@@ -19,7 +19,16 @@
     }
   },
   "scoring": {
-    "methods": ["exact_match", "semantic_similarity", "format_compliance"],
-    "embedding_model": "text-embedding-3-small"
+    "methods": ["lexical", "embedding", "format"],
+    "weights": {
+      "lexical": 0.3,
+      "length": 0.15,
+      "format": 0.1,
+      "embedding": 0.45
+    },
+    "embedding": {
+      "method": "tfidf",
+      "model": "text-embedding-3-small"
+    }
   }
 }
