@@ -1,11 +1,18 @@
 {
-  "batch_size": 5,
   "retry_attempts": 2,
   "timeout_seconds": 120,
   "parallel_limit": 3,
-  "open_code_binary": "opencode",
-  "execution": {
-    "command_template": "opencode run --model {provider}/{model} --prompt-file {prompt} --output {output} --temperature {temperature} --top-p {top_p} --max-tokens {max_tokens} --seed {seed}"
+  "drivers": {
+    "opencode": {
+      "binary": "opencode",
+      "timeout": 120000
+    },
+    "openai": {
+      "timeout": 120000
+    },
+    "http": {
+      "timeout": 120000
+    }
   },
   "scoring": {
     "methods": ["exact_match", "semantic_similarity", "format_compliance"],

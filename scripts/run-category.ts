@@ -1,10 +1,13 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 'fs';
 import { join, dirname } from 'path';
-import { spawn } from 'child_process';
+import { getDriver } from './drivers/index.js';
+import type { DriverOptions } from './drivers/types.js';
 
 interface Provider {
   name: string;
   model: string;
+  driver?: string;
+  options?: DriverOptions;
   description: string;
 }
 
@@ -27,63 +30,15 @@ interface ModelConfig {
 }
 
 interface RunConfig {
-  open_code_binary: string;
   retry_attempts: number;
   timeout_seconds: number;
+  drivers: Record<string, DriverOptions>;
 }
 
 const ROOT = join(dirname(new URL(import.meta.url).pathname), '..');
 
 function loadConfig<T>(path: string): T {
   return JSON.parse(readFileSync(join(ROOT, path), 'utf-8'));
-}
-
-async function runOpenCode(
-  binary: string,
-  model: string,
-  prompt: string,
-  timeoutMs: number,
-): Promise<{ response: string; tokens: any; cost: number }> {
-  return new Promise((resolve, reject) => {
-    const proc = spawn(binary, ['run', '--model', model, '--format', 'json'], {
-      timeout: timeoutMs,
-      stdio: ['pipe', 'pipe', 'pipe'],
-    });
-
-    let stdout = '';
-    let stderr = '';
-
-    proc.stdout.on('data', (data: Buffer) => { stdout += data.toString(); });
-    proc.stderr.on('data', (data: Buffer) => { stderr += data.toString(); });
-
-    proc.on('close', (code) => {
-      if (code !== 0 && !stdout) {
-        reject(new Error(`Exit code ${code}: ${stderr}`));
-        return;
-      }
-
-      let response = '';
-      let tokens = { input: 0, output: 0, reasoning: 0, total: 0 };
-      let cost = 0;
-
-      for (const line of stdout.trim().split('\n')) {
-        try {
-          const event = JSON.parse(line);
-          if (event.type === 'text') response += event.part?.text || '';
-          if (event.type === 'step_finish') {
-            tokens = event.part?.tokens || tokens;
-            cost = event.part?.cost || cost;
-          }
-        } catch { }
-      }
-
-      resolve({ response, tokens, cost });
-    });
-
-    proc.on('error', reject);
-    proc.stdin.write(prompt);
-    proc.stdin.end();
-  });
 }
 
 async function main() {
@@ -115,12 +70,23 @@ async function main() {
     process.exit(1);
   }
 
+  const driverName = provider.driver ?? 'opencode';
+  const globalDriverOpts = runConfig.drivers?.[driverName];
+  const mergedOptions: DriverOptions = { ...globalDriverOpts, ...provider.options };
+
+  const driver = await getDriver(driverName, mergedOptions);
+
+  const modelId = driverName === 'opencode'
+    ? `${provider.name}/${provider.model}`
+    : provider.model;
+
   const promptDir = join(ROOT, categoryConfig.prompt_dir);
   const promptFiles = readdirSync(promptDir)
     .filter(f => f.endsWith('.txt'))
     .sort();
 
   console.log(`Running category "${category}" for ${provider.name}/${provider.model}`);
+  console.log(`Driver: ${driverName}`);
   console.log(`Found ${promptFiles.length} prompts\n`);
 
   const results: any[] = [];
@@ -134,12 +100,7 @@ async function main() {
     let lastError: Error | null = null;
     for (let attempt = 0; attempt <= runConfig.retry_attempts; attempt++) {
       try {
-        const result = await runOpenCode(
-          runConfig.open_code_binary,
-          `${provider.name}/${provider.model}`,
-          prompt,
-          runConfig.timeout_seconds * 1000,
-        );
+        const result = await driver.call(modelId, prompt, modelParams.parameters, mergedOptions);
 
         const output = {
           provider: provider.name,

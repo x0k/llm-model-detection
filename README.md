@@ -53,28 +53,71 @@ npx tsx scripts/compare.ts <baseline> <candidate> [category]
 npx tsx scripts/scoring.ts
 ```
 
+## Drivers
+
+The suite is backend-agnostic. Each provider entry in `configs/provider.json` specifies a **driver** that handles model access:
+
+| Driver | Description | SDK |
+|---|---|---|
+| `opencode` | Calls models via OpenCode CLI (default) | — |
+| `openai` | Calls OpenAI API directly | `openai` (optional) |
+| `http` | Generic OpenAI-compatible HTTP endpoint | `fetch` (built-in) |
+
+### Driver options
+
+Options can be set per-provider (in `provider.json`) or globally (in `run-config.json` under `drivers`):
+
+```json
+{
+  "name": "my-model",
+  "model": "gpt-4o",
+  "driver": "openai",
+  "options": {
+    "apiKeyEnv": "MY_API_KEY",
+    "baseURL": "https://my-endpoint.com/v1"
+  }
+}
+```
+
+Per-provider options override global driver defaults.
+
 ## Configuration
 
-Edit `configs/provider.json` to define the providers and models to test. The first entry is treated as the baseline (claimed model). Subsequent entries are candidates for comparison.
+**`configs/provider.json`** — define providers and models to test. Each entry has:
+- `name` — logical name for the provider
+- `model` — model identifier (passed to the driver)
+- `driver` — which driver to use (`opencode`, `openai`, or `http`)
+- `options` — driver-specific config (API key env vars, base URLs, etc.)
+- `description` — human-readable note
 
-Edit `configs/models.json` to adjust generation parameters and category weights.
+The first entry is treated as the baseline (claimed model). Subsequent entries are candidates for comparison.
+
+**`configs/models.json`** — generation parameters and category weights.
+
+**`configs/run-config.json`** — execution settings (retries, timeouts) and global driver defaults.
 
 ## Project Structure
 
 ```
-mini-suite/
+.
 ├── flake.nix              # Nix dev shell
-├── package.json           # Dependencies (tsx, typescript)
+├── package.json           # Dependencies (tsx, typescript, openai opt)
 ├── configs/
-│   ├── provider.json      # Provider/model definitions
+│   ├── provider.json      # Provider/model definitions with drivers
 │   ├── models.json        # Generation params + category weights
-│   └── run-config.json    # Execution settings
+│   └── run-config.json    # Execution settings + driver configs
 ├── prompts/
 │   ├── constraints/       # 25 constraint-following prompts
 │   ├── long-context/      # 15 long-context recall prompts
 │   ├── coding/            # 30 coding differential prompts
 │   └── style/             # 15 style fingerprinting prompts
 ├── scripts/
+│   ├── drivers/           # Model driver adapters
+│   │   ├── types.ts       # Shared interfaces
+│   │   ├── index.ts       # Driver registry
+│   │   ├── opencode.ts    # OpenCode CLI driver
+│   │   ├── openai.ts      # OpenAI SDK driver
+│   │   └── http.ts        # Generic HTTP driver
 │   ├── run-suite.ts       # Main orchestrator
 │   ├── run-category.ts    # Single-category runner
 │   ├── compare.ts         # Pairwise comparison

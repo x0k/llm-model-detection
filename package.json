@@ -11,5 +11,8 @@
   "devDependencies": {
     "tsx": "^4.19.0",
     "typescript": "^5.7.0"
+  },
+  "optionalDependencies": {
+    "openai": "^4.0.0"
   }
 }

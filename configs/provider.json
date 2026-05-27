@@ -2,26 +2,37 @@
   {
     "name": "suspected-provider",
     "model": "gpt-4o",
+    "driver": "opencode",
     "description": "The provider being tested for model substitution"
   },
   {
     "name": "openai",
     "model": "gpt-4o",
-    "description": "Official baseline for the claimed model"
+    "driver": "openai",
+    "options": {
+      "apiKeyEnv": "OPENAI_API_KEY"
+    },
+    "description": "Official baseline for the claimed model (via OpenAI SDK)"
   },
   {
     "name": "openai",
     "model": "gpt-4o-mini",
+    "driver": "openai",
+    "options": {
+      "apiKeyEnv": "OPENAI_API_KEY"
+    },
     "description": "Candidate substitute - smaller/cheaper variant"
   },
   {
     "name": "anthropic",
     "model": "claude-sonnet-4-20250514",
-    "description": "Candidate substitute - different model family"
+    "driver": "opencode",
+    "description": "Candidate substitute - different model family (via OpenCode)"
   },
   {
     "name": "google",
     "model": "gemini-2.5-flash",
-    "description": "Candidate substitute - different model family"
+    "driver": "opencode",
+    "description": "Candidate substitute - different model family (via OpenCode)"
   }
 ]

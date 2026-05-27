@@ -1,10 +1,13 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'fs';
 import { join, dirname } from 'path';
-import { spawn } from 'child_process';
+import { getDriver } from './drivers/index.js';
+import type { DriverOptions } from './drivers/types.js';
 
 interface Provider {
   name: string;
   model: string;
+  driver?: string;
+  options?: DriverOptions;
   description: string;
 }
 
@@ -27,14 +30,10 @@ interface ModelConfig {
 }
 
 interface RunConfig {
-  batch_size: number;
   retry_attempts: number;
   timeout_seconds: number;
   parallel_limit: number;
-  open_code_binary: string;
-  execution: {
-    command_template: string;
-  };
+  drivers: Record<string, DriverOptions>;
   scoring: {
     methods: string[];
     embedding_model: string;
@@ -63,62 +62,11 @@ function ensureDir(dir: string) {
   if (!existsSync(fullPath)) mkdirSync(fullPath, { recursive: true });
 }
 
-async function runOpenCode(
-  binary: string,
-  model: string,
-  prompt: string,
-  timeoutMs: number,
-): Promise<{ response: string; tokens: any; cost: number }> {
-  return new Promise((resolve, reject) => {
-    const proc = spawn(binary, ['run', '--model', model, '--format', 'json'], {
-      timeout: timeoutMs,
-      stdio: ['pipe', 'pipe', 'pipe'],
-    });
-
-    let stdout = '';
-    let stderr = '';
-
-    proc.stdout.on('data', (data: Buffer) => { stdout += data.toString(); });
-    proc.stderr.on('data', (data: Buffer) => { stderr += data.toString(); });
-
-    proc.on('close', (code) => {
-      if (code !== 0 && !stdout) {
-        reject(new Error(`Process exited with code ${code}: ${stderr}`));
-        return;
-      }
-
-      let response = '';
-      let tokens = { input: 0, output: 0, reasoning: 0, total: 0 };
-      let cost = 0;
-
-      for (const line of stdout.trim().split('\n')) {
-        try {
-          const event = JSON.parse(line);
-          if (event.type === 'text') {
-            response += event.part?.text || '';
-          }
-          if (event.type === 'step_finish') {
-            tokens = event.part?.tokens || tokens;
-            cost = event.part?.cost || cost;
-          }
-        } catch { }
-      }
-
-      resolve({ response, tokens, cost });
-    });
-
-    proc.on('error', reject);
-    proc.stdin.write(prompt);
-    proc.stdin.end();
-  });
-}
-
 async function runCategory(
-  binary: string,
   provider: Provider,
   category: string,
   categoryConfig: { weight: number; prompt_dir: string },
-  modelParams: ModelConfig['parameters'],
+  modelParams: ModelConfig,
   runConfig: RunConfig,
   outputs: RawOutput[],
 ) {
@@ -127,7 +75,17 @@ async function runCategory(
     .filter(f => f.endsWith('.txt'))
     .sort();
 
-  console.log(`  Running ${promptFiles.length} prompts in category "${category}"...`);
+  const driverName = provider.driver ?? 'opencode';
+  const globalDriverOpts = runConfig.drivers?.[driverName];
+  const mergedOptions: DriverOptions = { ...globalDriverOpts, ...provider.options };
+
+  const driver = await getDriver(driverName, mergedOptions);
+
+  const modelId = driverName === 'opencode'
+    ? `${provider.name}/${provider.model}`
+    : provider.model;
+
+  console.log(`  Running ${promptFiles.length} prompts in category "${category}" (driver: ${driverName})...`);
 
   for (const promptFile of promptFiles) {
     const promptPath = join(promptDir, promptFile);
@@ -136,17 +94,12 @@ async function runCategory(
     const outputFilename = `${provider.name}-${provider.model}-${category}-${promptFile.replace('.txt', '')}.json`;
     const outputPath = join(ROOT, modelParams.output.raw_dir, outputFilename);
 
-    console.log(`    [${promptFile}] sending...`);
+    console.log(`    [${promptFile}] sending via ${driverName}...`);
 
     let lastError: Error | null = null;
     for (let attempt = 0; attempt <= runConfig.retry_attempts; attempt++) {
       try {
-        const result = await runOpenCode(
-          binary,
-          `${provider.name}/${provider.model}`,
-          prompt,
-          runConfig.timeout_seconds * 1000,
-        );
+        const result = await driver.call(modelId, prompt, modelParams.parameters, mergedOptions);
 
         const output: RawOutput = {
           provider: provider.name,
@@ -199,14 +152,14 @@ async function main() {
 
   for (const provider of providers) {
     console.log(`\nProvider: ${provider.name}/${provider.model} (${provider.description})`);
+    console.log(`  Driver:  ${provider.driver ?? 'opencode'}`);
 
     for (const [category, categoryConfig] of Object.entries(modelParams.categories)) {
       await runCategory(
-        runConfig.open_code_binary,
         provider,
         category,
         categoryConfig,
-        modelParams.parameters,
+        modelParams,
         runConfig,
         allOutputs,
       );

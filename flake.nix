@@ -20,18 +20,15 @@
       {
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
-            opencode
-            nodejs_22
+            nodejs_26
             python3
             jq
-            git
             parallel
             typos
           ];
 
           shellHook = ''
             echo "=== LLM Model Detection Mini-Suite ==="
-            echo "opencode: $(opencode --version 2>&1)"
             echo "node:    $(node --version 2>&1)"
             echo "python:  $(python --version 2>&1)"
             echo "jq:      $(jq --version 2>&1)"
