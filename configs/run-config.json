@@ -12,6 +12,10 @@
     },
     "http": {
       "timeout": 120000
+    },
+    "codex": {
+      "binary": "codex",
+      "timeout": 120000
     }
   },
   "scoring": {

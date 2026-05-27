@@ -24,8 +24,13 @@ export async function getDriver(name: string, globalOptions?: DriverOptions): Pr
       driver = { ...mod.httpDriver };
       break;
     }
+    case 'codex': {
+      const mod = await import('./codex.js');
+      driver = { ...mod.codexDriver };
+      break;
+    }
     default:
-      throw new Error(`Unknown driver: "${name}". Available: opencode, openai, http`);
+      throw new Error(`Unknown driver: "${name}". Available: opencode, openai, http, codex`);
   }
 
   DRIVER_CACHE.set(name, driver);

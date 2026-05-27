@@ -6,6 +6,18 @@
     "description": "Suspected provider — model being tested for substitution"
   },
   {
+    "name": "codex",
+    "model": "gpt-5.5",
+    "driver": "codex",
+    "description": "Official baseline — GPT-5.5 via Codex CLI"
+  },
+  {
+    "name": "codex",
+    "model": "gpt-5.4-mini",
+    "driver": "codex",
+    "description": "Candidate substitute — GPT-5.4-Mini via Codex CLI"
+  },
+  {
     "name": "opencode",
     "model": "deepseek-v4-flash-free",
     "driver": "opencode",
