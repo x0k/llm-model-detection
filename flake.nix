@@ -32,9 +32,9 @@
             echo "jq:    $(jq --version 2>&1)"
             echo ""
             echo "Available commands:"
-            echo "  node --experimental-strip-types scripts/run-suite.ts   Run the full suite"
-            echo "  node --experimental-strip-types scripts/scoring.ts     Score results"
-            echo "  node --experimental-strip-types scripts/compare.ts     Compare outputs"
+            echo "  node scripts/run-suite.ts   Run the full suite"
+            echo "  node scripts/scoring.ts     Score results"
+            echo "  node scripts/compare.ts     Compare outputs"
           '';
         };
       }

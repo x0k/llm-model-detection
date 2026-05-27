@@ -6,8 +6,8 @@ import {
   mkdirSync,
 } from "fs";
 import { join, dirname } from "path";
-import { getDriver } from "./drivers/index.js";
-import type { DriverOptions } from "./drivers/types.js";
+import { getDriver } from "./drivers/index.ts";
+import type { DriverOptions } from "./drivers/types.ts";
 
 interface Provider {
   name: string;

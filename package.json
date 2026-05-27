@@ -5,6 +5,7 @@
   "scripts": {
     "run-suite": "node scripts/run-suite.ts",
     "run-category": "node scripts/run-category.ts",
+    "retry-failed": "node scripts/retry-failed.ts",
     "score": "node scripts/scoring.ts",
     "compare": "node scripts/compare.ts"
   },
