@@ -167,9 +167,8 @@ The first entry is treated as the baseline (claimed model). Subsequent entries a
 │   ├── retry-failed.ts    # Retry only failed cases
 │   ├── compare.ts         # Pairwise comparison
 │   └── scoring.ts         # Scoring + report generation
-├── outputs/
-│   ├── raw/               # Raw model responses (JSON)
-│   ├── scored/            # Scored results
-│   └── reports/           # Final reports
-└── datasets/              # Reserved for future datasets
+└── outputs/
+    ├── raw/               # Raw model responses (JSON)
+    ├── scored/            # Scored results
+    └── reports/           # Final reports
 ```
