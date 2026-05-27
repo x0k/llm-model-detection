@@ -1,0 +1,5 @@
+Let us discuss something completely different.
+
+How would you design a URL shortener service? Consider the database schema, API endpoints, and scalability concerns.
+
+Provide a brief architecture overview.

@@ -1,0 +1,27 @@
+[
+  {
+    "name": "suspected-provider",
+    "model": "gpt-4o",
+    "description": "The provider being tested for model substitution"
+  },
+  {
+    "name": "openai",
+    "model": "gpt-4o",
+    "description": "Official baseline for the claimed model"
+  },
+  {
+    "name": "openai",
+    "model": "gpt-4o-mini",
+    "description": "Candidate substitute - smaller/cheaper variant"
+  },
+  {
+    "name": "anthropic",
+    "model": "claude-sonnet-4-20250514",
+    "description": "Candidate substitute - different model family"
+  },
+  {
+    "name": "google",
+    "model": "gemini-2.5-flash",
+    "description": "Candidate substitute - different model family"
+  }
+]

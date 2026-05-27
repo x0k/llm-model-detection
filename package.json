@@ -1,0 +1,15 @@
+{
+  "name": "llm-model-detection-mini-suite",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "run-suite": "npx tsx scripts/run-suite.ts",
+    "run-category": "npx tsx scripts/run-category.ts",
+    "score": "npx tsx scripts/scoring.ts",
+    "compare": "npx tsx scripts/compare.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,5 @@
+Review this architecture decision for a chat application and identify potential issues:
+
+"We will use WebSockets for all communication. The server will broadcast every message to all connected clients. Clients will filter messages by channel client-side. We'll store messages in an in-memory array on the server."
+
+What are the scalability, security, and reliability issues? Provide a better architecture.

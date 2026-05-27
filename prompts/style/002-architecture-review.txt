@@ -1,0 +1,1 @@
+Review this architecture decision: using microservices with event sourcing for a small blog platform with <1000 daily users. Discuss trade-offs.

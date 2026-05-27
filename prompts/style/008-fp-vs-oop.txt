@@ -1,0 +1,1 @@
+Compare functional programming with object-oriented programming. What problems does each approach solve well?

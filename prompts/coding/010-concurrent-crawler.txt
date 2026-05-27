@@ -1,0 +1,10 @@
+Implement a concurrent web crawler in Go that:
+
+1. Takes a starting URL and max depth
+2. Fetches pages concurrently with a worker pool (max 10 workers)
+3. Extracts links from each page
+4. Respects robots.txt
+5. Reports results via a channel
+6. Handles errors gracefully without crashing
+
+Show the complete implementation with proper synchronization.

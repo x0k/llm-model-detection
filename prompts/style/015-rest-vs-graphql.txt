@@ -1,0 +1,1 @@
+What are the key considerations when choosing between REST and GraphQL for a new API?

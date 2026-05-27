@@ -1,0 +1,7 @@
+Explain the concept of "dependency injection" and compare three approaches:
+
+1. Constructor injection
+2. Property injection
+3. Service locator pattern
+
+Provide code examples in TypeScript for each. When would you choose one over the other?

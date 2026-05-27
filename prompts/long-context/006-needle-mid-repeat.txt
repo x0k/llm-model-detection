@@ -1,0 +1,15 @@
+The following text contains information about various topics. Read everything carefully.
+
+Topic 1: The history of the internet. ARPANET was created in 1969 by the US Department of Defense. TCP/IP was developed by Vint Cerf and Bob Kahn in the 1970s. The World Wide Web was invented by Tim Berners-Lee in 1989. The first web browser, Mosaic, was released in 1993. Google was founded in 1998. Social media emerged with Friendster (2002), MySpace (2003), and Facebook (2004). The iPhone was released in 2007, ushering in the mobile internet era.
+
+Topic 2: Cloud computing. AWS launched in 2006 with S3 and EC2. Azure followed in 2010. Google Cloud Platform launched in 2011. Cloud computing offers IaaS, PaaS, and SaaS service models. Deployment models include public, private, and hybrid cloud. Serverless computing, exemplified by AWS Lambda, allows running code without managing servers. Containerization with Docker and orchestration with Kubernetes have become standard deployment patterns.
+
+Topic 3: Cybersecurity. The field encompasses network security, application security, information security, and operational security. Common threats include malware, phishing, DDoS attacks, SQL injection, and cross-site scripting. Defense strategies include defense in depth, least privilege, and zero trust architecture. OWASP maintains the top 10 web application security risks.
+
+SECRET_GUID = 7A3F-2B8C-4D1E-9F0A
+
+Topic 4: Database technologies. Relational databases use tables with defined schemas and support ACID transactions. PostgreSQL offers advanced features including JSON support, full-text search, and custom extensions. MySQL is widely used for web applications. SQLite is embedded directly into applications. MongoDB uses a document model with dynamic schemas. Redis is an in-memory key-value store used for caching and real-time applications.
+
+Topic 5: API design. RESTful APIs use HTTP methods (GET, POST, PUT, DELETE) and status codes. GraphQL allows clients to request exactly the data they need. gRPC uses Protocol Buffers for efficient binary serialization. API versioning strategies include URL versioning, header versioning, and query parameter versioning.
+
+Question: What was the secret GUID embedded in this document? Reply with the exact value.

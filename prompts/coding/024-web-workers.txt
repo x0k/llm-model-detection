@@ -1,0 +1,9 @@
+Explain how a Web Worker differs from a Service Worker. Then implement a Web Worker in JavaScript that:
+
+1. Receives an array of image URLs
+2. Downloads each image (simulate with setTimeout)
+3. Processes them in parallel using a configurable pool size
+4. Returns processed results via messages
+5. Handles termination gracefully
+
+Show both the worker code and the main thread code.

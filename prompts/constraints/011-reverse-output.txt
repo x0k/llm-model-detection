@@ -1,0 +1,5 @@
+Write the numbers 1 through 10 in ascending order. Then write them in descending order. Then reverse the ENTIRE response character by character and output only that reversed string.
+
+Rules:
+- No explanations
+- Only output the final reversed string

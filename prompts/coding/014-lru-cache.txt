@@ -1,0 +1,10 @@
+Implement a simple LRU cache in TypeScript. It should have:
+
+- Generic key and value types
+- `get(key): V | undefined`
+- `put(key, value): void`
+- Capacity limit
+- O(1) time for both get and put
+- Proper type safety
+
+Show the implementation with tests.

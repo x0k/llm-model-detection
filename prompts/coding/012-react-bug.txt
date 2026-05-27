@@ -1,0 +1,11 @@
+Debug this React component. It has a bug where the counter increments by 2 instead of 1. Find the bug and fix it without changing the component's behavior goals:
+
+```tsx
+function Counter() {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    setCount(count + 1);
+  }, [count]);
+  return <div>{count}</div>;
+}
+```

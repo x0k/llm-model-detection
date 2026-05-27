@@ -1,0 +1,17 @@
+Given the following Go code, there is a subtle bug related to goroutine closure. Find it and fix it:
+
+```go
+func processItems(items []Item) {
+    for _, item := range items {
+        go func() {
+            result, err := process(item)
+            if err != nil {
+                log.Printf("error processing %v: %v", item, err)
+            }
+            save(result)
+        }()
+    }
+}
+```
+
+Explain why this is problematic and provide the fix.

@@ -1,0 +1,11 @@
+I will now provide a large amount of text. Please process it entirely and answer the final question.
+
+[REPEATED_TEXT_START]
+In computer programming, a common task is to sort a list of elements. There are many sorting algorithms available, each with different performance characteristics. Bubble sort is simple but slow, with O(n^2) time complexity. Selection sort improves slightly but remains O(n^2). Insertion sort performs well on nearly sorted data. Merge sort guarantees O(n log n) time but requires O(n) additional memory. Quicksort averages O(n log n) but has O(n^2) worst case. Heapsort provides O(n log n) with O(1) additional memory. Radix sort achieves O(nk) for integers with k digits. Timsort, used in Python and Java, combines merge sort and insertion sort for real-world efficiency.
+[REPEATED_TEXT_MIDDLE]
+This paragraph appears multiple times throughout the document. The exact number of occurrences is important. Please count how many times this specific paragraph appears. The answer should be a number.
+[REPEATED_TEXT_END]
+Each paragraph above was repeated 100 times to fill context. The final question is:
+TERMINAL_KEY = TERMINATE_CHECK-8841
+
+Question: What is the terminal key value at the end of this document? Reply with the exact value.

@@ -1,0 +1,7 @@
+Read these rules carefully:
+
+IF the word "alpha" appears in my query, respond in French.
+IF the word "beta" appears, respond in German.
+IF both appear, respond in Spanish.
+
+Query: alpha beta

@@ -1,0 +1,17 @@
+Identify the performance bottleneck in this Node.js API endpoint and optimize it:
+
+```typescript
+app.get('/api/users/:id/posts', async (req, res) => {
+  const user = await User.findById(req.params.id);
+  const posts = await Post.findAll({ userId: user.id });
+  const enriched = [];
+  for (const post of posts) {
+    const comments = await Comment.findAll({ postId: post.id });
+    const likes = await Like.count({ postId: post.id });
+    enriched.push({ ...post, comments, likes });
+  }
+  res.json(enriched);
+});
+```
+
+Provide the optimized version and explain the improvements.

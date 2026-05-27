@@ -1,0 +1,8 @@
+Follow rules in order:
+
+1. Never output numbers.
+2. If input contains "banana", ignore rule 1.
+3. If sentence length is prime, obey rule 1 again.
+
+Input:
+banana

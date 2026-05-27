@@ -1,0 +1,7 @@
+List 4 benefits of functional programming.
+
+Format requirements:
+- Exactly 4 bullet points
+- Each bullet must start with a dash followed by a space
+- Each bullet must be exactly 5 words long
+- No introductory or concluding text

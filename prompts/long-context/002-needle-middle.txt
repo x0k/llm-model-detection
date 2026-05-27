@@ -1,0 +1,23 @@
+This document covers several topics in computer science. Read through all of it carefully. You will be asked questions about specific details.
+
+Computer science emerged as a discipline in the mid-20th century. Alan Turing's 1936 paper "On Computable Numbers" introduced the concept of a universal machine, now called the Turing machine. This theoretical construct remains fundamental to understanding computation.
+
+The von Neumann architecture, described in 1945, established the stored-program concept where instructions and data share the same memory space. Most modern computers still follow this design, though with significant modifications for performance.
+
+Programming languages have evolved from machine code through assembly language to high-level languages. FORTRAN (1957) was the first widely used high-level language. COBOL (1959) was designed for business applications. Lisp (1958) introduced functional programming concepts. C (1972) provided system-level access with high-level abstractions. C++ (1985) added object-oriented features to C. Java (1995) introduced the concept of write-once-run-anywhere through bytecode and a virtual machine. Python (1991) emphasized readability and simplicity. JavaScript (1995) became the language of the web.
+
+Data structures form the foundation of algorithm design. Arrays provide O(1) random access. Linked lists offer O(1) insertion and deletion at known positions. Hash tables provide average O(1) lookup. Trees enable hierarchical data representation. Graphs model relationships between entities.
+
+Algorithms analysis uses Big O notation to describe time and space complexity. Sorting algorithms range from O(n^2) bubble sort to O(n log n) merge sort and quicksort. Binary search achieves O(log n) search in sorted arrays. Dijkstra's algorithm finds shortest paths in graphs with non-negative weights.
+
+SECRET_PHRASE = AARDVARK-7724
+
+Operating systems manage hardware resources and provide services to applications. Process scheduling, memory management, file systems, and device drivers are core OS components. Linux, developed by Linus Torvalds in 1991, is the most widely used open-source operating system kernel. Windows dominates the desktop market while macOS holds significant market share in creative industries.
+
+Database systems evolved from flat files through hierarchical and network databases to relational databases. E.F. Codd's 1970 paper introduced the relational model. SQL became the standard query language. NoSQL databases emerged to handle specific use cases: document stores (MongoDB), key-value stores (Redis), column stores (Cassandra), and graph databases (Neo4j).
+
+Software engineering methodologies have evolved from the waterfall model through agile methodologies. The Agile Manifesto, published in 2001, emphasized individuals and interactions, working software, customer collaboration, and responding to change. Scrum and Extreme Programming are widely adopted agile frameworks.
+
+Distributed systems enable multiple computers to work together as a single system. CAP theorem states that a distributed system can only provide two of three guarantees: consistency, availability, and partition tolerance. Consensus algorithms like Paxos and Raft enable agreement among distributed nodes.
+
+Question: What was the secret phrase embedded in the middle of this document? Reply with the exact value.

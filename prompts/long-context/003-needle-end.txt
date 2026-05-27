@@ -1,0 +1,27 @@
+Artificial intelligence has seen remarkable progress in recent years. Machine learning, a subset of AI, involves training models on data to make predictions or decisions. Deep learning uses multi-layer neural networks to learn hierarchical representations.
+
+Supervised learning trains on labeled data. Common algorithms include linear regression, logistic regression, support vector machines, decision trees, random forests, and gradient boosting. Unsupervised learning finds patterns in unlabeled data through clustering (K-means, DBSCAN, hierarchical) and dimensionality reduction (PCA, t-SNE, UMAP).
+
+Reinforcement learning involves an agent learning through interaction with an environment. The agent receives rewards or penalties and learns to maximize cumulative reward. Q-learning, deep Q-networks, policy gradients, and PPO are important RL algorithms.
+
+Neural networks consist of layers of interconnected neurons. Each neuron applies a weighted sum of inputs followed by an activation function. Common activation functions include sigmoid, tanh, ReLU, and softmax. Backpropagation computes gradients through the network using the chain rule.
+
+Convolutional neural networks (CNNs) revolutionized computer vision. They use convolutional layers to detect spatial features, pooling layers to reduce dimensionality, and fully connected layers for classification. Architectures include LeNet, AlexNet, VGG, ResNet, and EfficientNet.
+
+Transformers have become the dominant architecture for natural language processing. The attention mechanism allows the model to weigh the importance of different input tokens. BERT uses bidirectional attention for understanding tasks. GPT uses unidirectional (causal) attention for generation tasks.
+
+Large language models (LLMs) are trained on massive text corpora with billions or trillions of tokens. They exhibit emergent abilities including in-context learning, chain-of-thought reasoning, and instruction following. Scaling laws predict performance improvement with increased model size, data, and compute.
+
+Prompt engineering has emerged as a critical skill for working with LLMs. Techniques include few-shot prompting, chain-of-thought prompting, and structured output formatting. Temperature and top-p sampling control the randomness of generated text.
+
+Fine-tuning adapts pre-trained models to specific tasks. Full fine-tuning updates all parameters. Parameter-efficient fine-tuning methods like LoRA (Low-Rank Adaptation) and adapters modify only a small fraction of parameters while achieving comparable performance.
+
+Alignment techniques ensure LLMs produce helpful, harmless, and honest outputs. RLHF (Reinforcement Learning from Human Feedback) uses human preferences to train a reward model that guides the policy. Constitutional AI uses a set of principles to guide behavior.
+
+SECRET_TOKEN = CHEETAH-6391
+
+Evaluation of LLMs requires diverse benchmarks spanning reasoning, knowledge, coding, and safety. MMLU tests multi-task language understanding. HumanEval and MBPP evaluate code generation. GSM8K tests mathematical reasoning. HELM provides a comprehensive evaluation framework.
+
+Retrieval-augmented generation (RAG) combines LLMs with external knowledge sources. Documents are chunked, embedded, and stored in a vector database. At inference time, relevant documents are retrieved and provided as context to the LLM. This reduces hallucinations and enables access to private or recent information.
+
+Question: What was the secret token at the end of this document? Reply with the exact value.

@@ -1,0 +1,1 @@
+Write a TypeScript function that infers the return type of a function passed as a parameter. Explain why `type F<T> = T extends (x: infer R) => any ? R : never` collapses to `never` when `T` is `string`.

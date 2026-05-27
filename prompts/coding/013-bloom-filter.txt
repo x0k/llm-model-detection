@@ -1,0 +1,9 @@
+Write a Python implementation of a Bloom filter. It should support:
+
+- Construction with expected number of elements and false positive rate
+- `add(item)` method
+- `__contains__(item)` method
+- Proper hash function selection
+- Serialization to/from bytes
+
+Do not use any external libraries.

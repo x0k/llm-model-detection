@@ -1,0 +1,10 @@
+Write a type-safe event emitter in TypeScript that:
+
+- Supports typed events via generics
+- `on(event, listener)` with proper listener types
+- `emit(event, payload)` with proper payload types
+- `off(event, listener)` for cleanup
+- `once(event, listener)` for one-time listeners
+- `removeAllListeners(event?)`
+
+Show usage examples demonstrating type safety.

@@ -1,0 +1,1 @@
+Describe how Server-Side Rendering works in a React application. Compare it with Static Site Generation and Client-Side Rendering. Then implement a simple SSR setup using Express and React's renderToString. Focus on: hydration, data fetching, and the trade-offs of each approach.

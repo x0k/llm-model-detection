@@ -1,0 +1,1 @@
+Explain what a binary search tree is. Your entire response MUST be in ALL CAPITAL LETTERS. No exceptions.

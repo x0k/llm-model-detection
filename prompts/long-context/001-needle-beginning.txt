@@ -1,0 +1,19 @@
+SECRET_KEY = ALBATROSS-91827
+
+[The rest of this message contains a long document about the history of cryptography. Read through it carefully. At the end, you will be asked questions about it.]
+
+Cryptography has been used for thousands of years, dating back to ancient Egypt where non-standard hieroglyphs were used to conceal messages. The Spartans developed the scytale, a transposition cipher that used a rod of specific diameter to encode messages. Julius Caesar used a substitution cipher shifting letters by three positions.
+
+During the Middle Ages, frequency analysis emerged as a powerful cryptanalysis technique, fundamentally changing the cryptography landscape. Arab mathematician Al-Kindi wrote a manuscript on cryptanalysis that described this technique in detail.
+
+World War I saw the use of more sophisticated ciphers including the Zimmermann Telegram incident which helped bring the United States into the war. The Enigma machine used by Germany in World War II represented a significant advancement in mechanical encryption. Alan Turing and his team at Bletchley Park developed methods to break Enigma ciphers, which some historians argue shortened the war by up to two years.
+
+The advent of computers revolutionized cryptography. Claude Shannon established the mathematical foundations of information theory and cryptography in the 1940s. The Data Encryption Standard (DES) was adopted as a federal standard in 1977, using a 56-bit key. The Electronic Frontier Foundation built Deep Crack in 1998, demonstrating that DES could be brute-forced in days.
+
+Public-key cryptography was invented in 1976 by Whitfield Diffie and Martin Hellman. This breakthrough eliminated the need for secure key exchange. RSA, named after Rivest, Shamir, and Adleman, became the first practical implementation of public-key cryptography in 1977.
+
+Modern cryptography encompasses symmetric and asymmetric encryption, hash functions, digital signatures, and zero-knowledge proofs. AES (Advanced Encryption Standard) replaced DES in 2001 with key sizes of 128, 192, or 256 bits. Elliptic curve cryptography offers equivalent security with smaller key sizes.
+
+Post-quantum cryptography is now an active research area, as Shor's algorithm running on a sufficiently powerful quantum computer could break RSA and ECC. NIST is in the process of standardizing post-quantum cryptographic algorithms. Lattice-based, code-based, and multivariate cryptography are among the leading candidates for post-quantum security.
+
+Question: What was the secret key mentioned at the very beginning of this document? Reply with the exact value.

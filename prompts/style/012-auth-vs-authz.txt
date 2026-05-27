@@ -1,0 +1,1 @@
+What is the difference between authentication and authorization? Give examples of each.

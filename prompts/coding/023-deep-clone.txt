@@ -1,0 +1,11 @@
+Write a JavaScript function that deep clones an object. Handle:
+
+- Nested objects and arrays
+- Circular references
+- Date objects
+- RegExp objects
+- Map and Set
+- Symbol keys
+- Functions (share reference, dont deep clone)
+
+Compare your implementation with structuredClone.

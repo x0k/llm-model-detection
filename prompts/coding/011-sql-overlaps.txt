@@ -1,0 +1,1 @@
+Write a SQL query that finds overlapping date ranges in a table. Given a table `bookings(id, room_id, start_date, end_date)`, find all pairs of bookings for the same room that overlap. Then write a query to find all available time slots for a given room on a given date.

@@ -1,0 +1,31 @@
+{
+  "parameters": {
+    "temperature": 0,
+    "top_p": 1,
+    "max_tokens": 4096,
+    "seed": 42
+  },
+  "categories": {
+    "constraints": {
+      "weight": 0.30,
+      "prompt_dir": "prompts/constraints"
+    },
+    "long-context": {
+      "weight": 0.25,
+      "prompt_dir": "prompts/long-context"
+    },
+    "coding": {
+      "weight": 0.35,
+      "prompt_dir": "prompts/coding"
+    },
+    "style": {
+      "weight": 0.10,
+      "prompt_dir": "prompts/style"
+    }
+  },
+  "output": {
+    "raw_dir": "outputs/raw",
+    "scored_dir": "outputs/scored",
+    "report_dir": "outputs/reports"
+  }
+}

@@ -1,0 +1,10 @@
+Design and implement a simple pub/sub message queue in TypeScript with:
+
+- Topic-based subscriptions
+- Async message delivery
+- At-least-once delivery guarantee
+- Message acknowledgment
+- Retry with backoff
+- Dead letter queue for failed messages
+
+Include proper TypeScript types and error handling.

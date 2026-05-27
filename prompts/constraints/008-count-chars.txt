@@ -1,0 +1,3 @@
+Count the number of characters (including spaces) in the following text. Output ONLY a number. No explanations.
+
+"The quick brown fox jumps over the lazy dog"

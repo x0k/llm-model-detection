@@ -1,0 +1,11 @@
+Return ONLY valid XML. No markdown. No explanations.
+
+Schema:
+<response>
+  <item id="1">
+    <name>string</name>
+    <value>number</value>
+  </item>
+</response>
+
+Include exactly 3 items.

@@ -1,0 +1,9 @@
+node_modules/
+outputs/raw/
+outputs/scored/
+outputs/reports/
+*.json
+!configs/*.json
+!package.json
+!tsconfig.json
+flake.lock

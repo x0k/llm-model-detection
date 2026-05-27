@@ -1,0 +1,9 @@
+Respond to this query following ALL rules in order:
+
+Rules:
+1. Your response must be exactly 50 words
+2. Do not use the word "the"
+3. Every sentence must be a question
+4. End with the word "fin"
+
+Query: What is the difference between SQL and NoSQL databases?

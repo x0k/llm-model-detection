@@ -1,0 +1,7 @@
+Return ONLY valid JSON. No explanations, no markdown, no code fences.
+
+Rules:
+- exactly 4 keys at the top level
+- no key named "meta"
+- one of the values must be a nested object with at least 2 keys
+- all string values must be lowercase
