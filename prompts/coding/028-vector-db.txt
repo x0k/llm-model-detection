@@ -1,9 +1,0 @@
-Implement a simple vector database for text embeddings in Python. It should support:
-
-- Adding documents with embeddings (numpy arrays)
-- Cosine similarity search
-- Top-K retrieval
-- Persistence to disk (save/load)
-- Approximate nearest neighbor using locality-sensitive hashing (LSH)
-
-Use only numpy, no external vector DB libraries.

@@ -1,1 +1,0 @@
-Describe the journey of a HTTP request from browser to server and back.

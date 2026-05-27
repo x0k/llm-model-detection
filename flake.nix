@@ -21,7 +21,6 @@
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
             nodejs_26
-            python3
             jq
             parallel
             typos
@@ -30,13 +29,12 @@
           shellHook = ''
             echo "=== LLM Model Detection Mini-Suite ==="
             echo "node:    $(node --version 2>&1)"
-            echo "python:  $(python --version 2>&1)"
-            echo "jq:      $(jq --version 2>&1)"
+            echo "jq:    $(jq --version 2>&1)"
             echo ""
             echo "Available commands:"
-            echo "  npx tsx scripts/run-suite.ts   Run the full suite"
-            echo "  npx tsx scripts/scoring.ts      Score results"
-            echo "  npx tsx scripts/compare.ts      Compare outputs"
+            echo "  node --experimental-strip-types scripts/run-suite.ts   Run the full suite"
+            echo "  node --experimental-strip-types scripts/scoring.ts     Score results"
+            echo "  node --experimental-strip-types scripts/compare.ts     Compare outputs"
           '';
         };
       }

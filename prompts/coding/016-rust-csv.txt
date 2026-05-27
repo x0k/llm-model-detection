@@ -1,8 +1,0 @@
-Write a function in Rust that parses a CSV string into a vector of structs using Serde. Handle:
-
-- Headers mapping to struct fields
-- Optional fields with defaults
-- Error handling with custom error types
-- Nested structures via flatten
-
-Show the complete implementation with proper error handling.

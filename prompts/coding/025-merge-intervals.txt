@@ -1,5 +1,0 @@
-Write a Python function that merges overlapping intervals. Given a list of intervals [start, end], merge all overlapping intervals and return the merged list.
-
-Example: [[1,3],[2,6],[8,10],[15,18]] -> [[1,6],[8,10],[15,18]]
-
-Then write a property-based test using hypothesis to verify correctness.

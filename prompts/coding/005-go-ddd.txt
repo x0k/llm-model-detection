@@ -1,8 +1,0 @@
-Design a Go package implementing Domain-Driven Design patterns for an e-commerce system. Include:
-
-- Entity and Value Object base types
-- A Repository interface with generic CRUD
-- A Domain Event interface and dispatcher
-- An Aggregate Root pattern
-
-Show the key type definitions and the dispatcher implementation.

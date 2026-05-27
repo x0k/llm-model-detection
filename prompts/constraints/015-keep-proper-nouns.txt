@@ -1,3 +1,0 @@
-Translate the following text to French. Keep ALL proper nouns (names, places, brands) unchanged in the original language.
-
-"John visited Microsoft headquarters in Seattle last Friday with Sarah."

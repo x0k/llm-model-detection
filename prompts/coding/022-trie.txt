@@ -1,8 +1,0 @@
-Implement a trie (prefix tree) data structure in TypeScript. Support:
-- `insert(word)` 
-- `search(word)` - exact match
-- `startsWith(prefix)` - prefix check
-- `delete(word)` - remove word
-- `countWordsWithPrefix(prefix)` - count matches
-
-Use proper generics and handle edge cases.

@@ -1,9 +1,0 @@
-PIN = 38291
-
-This document contains a short story about a programmer.
-
-Alex had been working on the bug for three days. The system would crash intermittently, and only in production. No amount of logging in staging reproduced it. Finally, Alex noticed a race condition in the distributed lock manager. The fix was three lines of code. The lessons learned would last a lifetime.
-
-Always check for race conditions. Always test under load. Always assume distributed systems will fail in unexpected ways.
-
-Question: What was the PIN code at the beginning? Reply with the exact value.

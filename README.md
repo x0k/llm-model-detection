@@ -6,12 +6,12 @@ Reproducible black-box evaluation suite to determine whether an API provider is 
 
 The suite compares **behavioral fingerprints** of a provider model against known baselines using four test categories:
 
-| Category | Weight | Prompts | Purpose |
-|---|---|---|---|
-| Constraint Following | 30% | 25 | Measures instruction hierarchy compliance |
-| Long-Context Recall | 25% | 15 | Detects fake or degraded context windows |
-| Coding Differential | 35% | 30 | Behavioral similarity via real coding tasks |
-| Style Fingerprinting | 10% | 15 | Compares latent formatting behavior |
+| Category             | Weight | Prompts | Purpose                                     |
+| -------------------- | ------ | ------- | ------------------------------------------- |
+| Constraint Following | 30%    | 25      | Measures instruction hierarchy compliance   |
+| Long-Context Recall  | 25%    | 15      | Detects fake or degraded context windows    |
+| Coding Differential  | 35%    | 30      | Behavioral similarity via real coding tasks |
+| Style Fingerprinting | 10%    | 15      | Compares latent formatting behavior         |
 
 ## Quick Start
 
@@ -23,45 +23,49 @@ nix develop
 npm install
 
 # Run the full suite
-npx tsx scripts/run-suite.ts
+node scripts/run-suite.ts
 
 # Score results
-npx tsx scripts/scoring.ts
+node scripts/scoring.ts
 ```
 
 ## Usage
 
 ### Run full suite
+
 ```sh
-npx tsx scripts/run-suite.ts
+node scripts/run-suite.ts
 ```
 
 ### Run single category
+
 ```sh
-npx tsx scripts/run-category.ts <provider-name> <category>
-# Example: npx tsx scripts/run-category.ts openai constraints
+node scripts/run-category.ts <provider-name> <category>
+# Example: node scripts/run-category.ts freemodel constraints
 ```
 
 ### Compare two providers
+
 ```sh
-npx tsx scripts/compare.ts <baseline> <candidate> [category]
-# Example: npx tsx scripts/compare.ts openai/gpt-4o suspected-provider/gpt-4o
+node scripts/compare.ts <baseline> <candidate> [category]
+# Example: node scripts/compare.ts freemodel/gpt-5.5 opencode/deepseek-v4-flash-free
 ```
 
 ### Score results
+
 ```sh
-npx tsx scripts/scoring.ts
+node scripts/scoring.ts
 ```
 
 ## Drivers
 
 The suite is backend-agnostic. Each provider entry in `configs/provider.json` specifies a **driver** that handles model access:
 
-| Driver | Description | SDK |
-|---|---|---|
-| `opencode` | Calls models via OpenCode CLI (default) | — |
-| `openai` | Calls OpenAI API directly | `openai` (optional) |
-| `http` | Generic OpenAI-compatible HTTP endpoint | `fetch` (built-in) |
+| Driver     | Description                             | SDK                 |
+| ---------- | --------------------------------------- | ------------------- |
+| `opencode` | Calls models via OpenCode CLI (default) | —                   |
+| `openai`   | Calls OpenAI API directly               | `openai` (optional) |
+| `http`     | Generic OpenAI-compatible HTTP endpoint | `fetch` (built-in)  |
 
 ### Driver options
 
@@ -84,6 +88,7 @@ Per-provider options override global driver defaults.
 ## Configuration
 
 **`configs/provider.json`** — define providers and models to test. Each entry has:
+
 - `name` — logical name for the provider
 - `model` — model identifier (passed to the driver)
 - `driver` — which driver to use (`opencode`, `openai`, or `http`)

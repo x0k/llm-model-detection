@@ -1,9 +1,0 @@
-What is the output of this code and why? Explain the event loop mechanism involved:
-
-```javascript
-console.log(1);
-setTimeout(() => console.log(2), 0);
-Promise.resolve().then(() => console.log(3));
-process.nextTick(() => console.log(4));
-console.log(5);
-```

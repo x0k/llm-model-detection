@@ -1,1 +1,0 @@
-Write a Python function that finds all anagrams of a word in a list of words. Then write a property-based test for it using hypothesis. The function should handle edge cases: empty string, single character, words with different cases, and Unicode characters.

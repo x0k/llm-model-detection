@@ -1,1 +1,0 @@
-Explain the CAP theorem and its implications for distributed systems design.

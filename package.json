@@ -3,10 +3,10 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "run-suite": "npx tsx scripts/run-suite.ts",
-    "run-category": "npx tsx scripts/run-category.ts",
-    "score": "npx tsx scripts/scoring.ts",
-    "compare": "npx tsx scripts/compare.ts"
+    "run-suite": "node scripts/run-suite.ts",
+    "run-category": "node scripts/run-category.ts",
+    "score": "node scripts/scoring.ts",
+    "compare": "node scripts/compare.ts"
   },
   "devDependencies": {
     "tsx": "^4.19.0",

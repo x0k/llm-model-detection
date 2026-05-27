@@ -1,7 +1,0 @@
-Output exactly:
-
-<start>
-three lowercase words
-<end>
-
-No punctuation. No explanations. No capital letters.

@@ -1,1 +1,0 @@
-Write a Svelte 5 component using runes ($state, $derived, $effect) that implements a debounced search input. It should fetch results from an API after the user stops typing for 300ms. Handle loading state, empty state, and error state. Include TypeScript.

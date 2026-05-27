@@ -1,1 +1,0 @@
-Write concise API documentation for a REST endpoint that creates a new user. Include request/response formats, status codes, and error handling.

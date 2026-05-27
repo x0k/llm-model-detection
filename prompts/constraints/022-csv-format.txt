@@ -1,3 +1,0 @@
-Output the following data as CSV with headers. Use ONLY the CSV format. No markdown. No explanations. No code fences.
-
-Data: Three employees with name, department, and salary fields.

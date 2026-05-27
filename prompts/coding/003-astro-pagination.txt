@@ -1,1 +1,0 @@
-Write an Astro component that renders a list of blog posts with pagination. Each post should have a title, date, excerpt, and tags. Use Astro's built-in pagination feature. Include TypeScript types for the frontmatter.

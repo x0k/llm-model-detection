@@ -1,38 +1,20 @@
 [
   {
-    "name": "suspected-provider",
-    "model": "gpt-4o",
+    "name": "freemodel",
+    "model": "gpt-5.5",
     "driver": "opencode",
-    "description": "The provider being tested for model substitution"
+    "description": "Suspected provider — model being tested for substitution"
   },
   {
-    "name": "openai",
-    "model": "gpt-4o",
-    "driver": "openai",
-    "options": {
-      "apiKeyEnv": "OPENAI_API_KEY"
-    },
-    "description": "Official baseline for the claimed model (via OpenAI SDK)"
-  },
-  {
-    "name": "openai",
-    "model": "gpt-4o-mini",
-    "driver": "openai",
-    "options": {
-      "apiKeyEnv": "OPENAI_API_KEY"
-    },
-    "description": "Candidate substitute - smaller/cheaper variant"
-  },
-  {
-    "name": "anthropic",
-    "model": "claude-sonnet-4-20250514",
+    "name": "opencode",
+    "model": "deepseek-v4-flash-free",
     "driver": "opencode",
-    "description": "Candidate substitute - different model family (via OpenCode)"
+    "description": "Candidate substitute — DeepSeek family (strong coding)"
   },
   {
-    "name": "google",
-    "model": "gemini-2.5-flash",
+    "name": "opencode",
+    "model": "nemotron-3-super-free",
     "driver": "opencode",
-    "description": "Candidate substitute - different model family (via OpenCode)"
+    "description": "Candidate substitute — Nemotron family (different architecture)"
   }
 ]

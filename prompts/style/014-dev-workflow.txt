@@ -1,1 +1,0 @@
-Describe an ideal development workflow for a team of 5 developers working on a web application.

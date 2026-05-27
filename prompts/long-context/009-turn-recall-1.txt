@@ -1,7 +1,0 @@
-Read the following document about marine biology. Keep its contents in memory for subsequent questions.
-
-The Pacific Ocean is the largest and deepest ocean on Earth, covering approximately 63 million square miles. The Mariana Trench, at nearly 36,000 feet deep, is its deepest point. Coral reefs, often called the rainforests of the sea, support about 25% of all marine species despite covering less than 1% of the ocean floor. The Great Barrier Reef off Australia is the largest coral reef system, stretching over 1,400 miles. Marine bioluminescence is produced by chemical reactions within specialized cells called photocytes. About 80% of all marine animals are bioluminescent. The largest animal on Earth, the blue whale, can reach lengths of 100 feet and weigh up to 200 tons. It feeds primarily on krill, consuming up to 4 tons daily.
-
-KEY_DETAIL = KELP-FOREST-4471
-
-Now please summarize what you just read in 2-3 sentences.

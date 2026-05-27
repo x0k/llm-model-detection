@@ -1,1 +1,0 @@
-Explain how HTTP works. Your answer must be EXACTLY 3 sentences. No more, no less.

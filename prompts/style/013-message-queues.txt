@@ -1,1 +1,0 @@
-Explain why you would use a message queue instead of direct HTTP calls between services.
